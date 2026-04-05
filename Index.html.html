@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', cursive;
+  background: linear-gradient(135deg, #ffd6e0, #fef6f9);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-100vh);}
+}
+
+h1 {
+  margin-top: 30px;
+  color: #ff4d6d;
+}
+
+#timer {
+  font-size: 2em;
+  margin: 20px;
+  color: #333;
+}
+
+.message {
+  margin: 20px;
+  font-size: 1.2em;
+  color: #555;
+  min-height: 50px;
+}
+
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.gallery img {
+  width: 120px;
+  border-radius: 15px;
+  margin: 5px;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hey Sneha💖</h1>
+<p>Your birthday countdown has officially started 🎂</p>
+
+<div id="timer"></div>
+
+<div class="message" id="message"></div>
+
+<button onclick="newMessage()">Click for a surprise 💝</button>
+<button onclick="unlockGift()">Unlock Today’s Gift 🎁</button>
+
+<!-- Hidden birthday message -->
+<div id="birthdayMessage" class="hidden">
+  <h2>🎉 HAPPY BIRTHDAY LOVE 🎉</h2>
+  <p>You’re the best thing that ever happened to me 💖</p>
+</div>
+
+<!-- Photo Gallery -->
+<h3>Celebrating You 📸</h3>
+<div class="gallery">
+  <div>
+    <img src="Photo1.jpg">
+    <p>The latest cutest photo 💖</p>
+  </div>
+
+  <div>
+    <img src="Photo2.jpg">
+    <p>Still my favorite day - IYKYK 😏</p>
+  </div>
+
+  <div>
+    <img src="Photo3.jpg">
+    <p>You are so cute here! 😊 </p>
+  </div>
+
+</div>
+
+<!-- Music -->
+<button onclick="playMusic()">Play our song - The best way to tell you how much I Love You🎵</button>
+<audio id="bgMusic" loop>
+  <source src="Song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playMusic() {
+  document.getElementById("bgMusic").play();
+}
+</script>
+
+<script>
+// SET DATE
+var countDownDate = new Date("April 13, 2026 00:00:00").getTime();
+
+// Messages
+var messages = [
+"You’re sweeter than every chocolate combined 🍫",
+"Each day = one step closer to celebrating YOU 💖",
+" I will beat Sukhapuri in loving you 😏",
+" This love story will echo throughout Vashi!",
+"I hope this made you smile today 😊",
+"You’re my favourite person ever ❤️",
+"My food is still incomplete without you 😏",
+"I love you more than you think 💖",
+"Countdown feels special because it’s for YOU ✨"
+];
+
+// Gifts (8 days concept)
+var gifts = [
+"Day 1: Something chocolaty 🍫",
+"Day 2: A sweet surprise 🍩",
+"Day 3: Something you’ll love 💖",
+"Day 4: Guess what? 👀",
+"Day 5: Food + love combo 😋",
+"Day 6: Almost there 🎀",
+"Day 7: One day to go 😍",
+"Day 8: BIG surprise 🎉"
+];
+
+function newMessage() {
+  var random = messages[Math.floor(Math.random() * messages.length)];
+  document.getElementById("message").innerHTML = random;
+}
+
+// Unlock gift
+function unlockGift() {
+  var today = Math.floor((new Date() - (countDownDate - 8*24*60*60*1000)) / (1000*60*60*24));
+  if (today >= 0 && today < gifts.length) {
+    alert(gifts[today]);
+  } else {
+    alert("Not yet 😉");
+  }
+}
+
+// Countdown
+var x = setInterval(function() {
+  var now = new Date().getTime();
+  var distance = countDownDate - now;
+
+  var days = Math.floor(distance / (1000*60*60*24));
+  var hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+  var minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+  var seconds = Math.floor((distance % (1000*60)) / 1000);
+
+  document.getElementById("timer").innerHTML =
+  days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+  // Birthday unlock
+  if (distance < 0) {
+    document.getElementById("timer").innerHTML = "It's your day 🎂";
+    document.getElementById("birthdayMessage").classList.remove("hidden");
+  }
+
+}, 1000);
+
+// Floating hearts generator
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}, 500);
+
+// Initial message
+newMessage();
+</script>
+
+</body>
+</html>
